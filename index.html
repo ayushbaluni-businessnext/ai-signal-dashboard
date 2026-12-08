@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Signal — 8 Dec 2026</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#060912; --bg2:#080d18;
+    --panel:rgba(18,25,42,.72); --panel-solid:#0f1626;
+    --line:rgba(120,145,190,.16); --line2:rgba(120,145,190,.28);
+    --txt:#e9eefb; --dim:#8f9dba; --dim2:#6b7a96;
+    --acc:#8b5cff; --acc2:#22d3ee; --acc3:#f472b6;
+    --ok:#34d399; --warn:#fbbf24;
+    --r:18px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--txt);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.55;
+    background-image:
+      radial-gradient(900px 500px at 12% -8%, rgba(139,92,255,.20), transparent 62%),
+      radial-gradient(800px 460px at 92% -14%, rgba(34,211,238,.14), transparent 60%),
+      radial-gradient(700px 420px at 50% 108%, rgba(244,114,182,.08), transparent 62%);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px 90px}
+
+  /* ---------- header ---------- */
+  header{padding:54px 0 26px}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.19em;
+    text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:999px;
+    padding:6px 13px;background:rgba(255,255,255,.025)}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(52,211,153,.15)}
+  h1{margin:20px 0 0;font-size:clamp(34px,5.2vw,58px);line-height:1.02;letter-spacing:-.032em;font-weight:800}
+  h1 .grad{background:linear-gradient(96deg,#c4b5fd,#8b5cff 38%,#22d3ee 78%);-webkit-background-clip:text;
+    background-clip:text;color:transparent}
+  .sub{margin:14px 0 0;color:var(--dim);max-width:660px;font-size:15.5px}
+  .sub b{color:#cdd8ef;font-weight:600}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:14px;
+    padding:11px 16px;background:var(--panel);backdrop-filter:blur(8px);min-width:96px}
+  .chip .n{font-size:21px;font-weight:750;letter-spacing:-.02em}
+  .chip .l{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim2)}
+
+  /* ---------- notice ---------- */
+  .notice{margin:26px 0 0;border:1px solid rgba(251,191,36,.28);border-radius:14px;
+    background:linear-gradient(180deg,rgba(251,191,36,.09),rgba(251,191,36,.03));
+    padding:13px 16px;font-size:13.2px;color:#e7d6a8}
+  .notice b{color:#fde3a7}
+
+  /* ---------- controls ---------- */
+  .controls{position:sticky;top:0;z-index:40;margin:30px -22px 0;padding:14px 22px;
+    background:linear-gradient(180deg,rgba(6,9,18,.94),rgba(6,9,18,.80));backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line)}
+  .controls-inner{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+  .tab{appearance:none;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.03);
+    color:var(--dim);font:inherit;font-size:12.8px;font-weight:600;padding:8px 14px;border-radius:999px;
+    transition:.16s ease;display:inline-flex;align-items:center;gap:7px}
+  .tab:hover{color:var(--txt);border-color:var(--line2);transform:translateY(-1px)}
+  .tab .c{font-size:10.5px;font-variant-numeric:tabular-nums;color:var(--dim2);background:rgba(255,255,255,.05);
+    padding:1px 6px;border-radius:999px}
+  .tab.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--acc),#5b3ee0);
+    box-shadow:0 6px 20px rgba(139,92,255,.34)}
+  .tab.on .c{color:rgba(255,255,255,.85);background:rgba(255,255,255,.18)}
+  .search{position:relative}
+  .search input{appearance:none;font:inherit;font-size:13px;color:var(--txt);
+    background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;
+    padding:9px 15px 9px 34px;width:210px;outline:none;transition:.16s}
+  .search input:focus{border-color:rgba(139,92,255,.55);width:250px;background:rgba(139,92,255,.07)}
+  .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.45}
+
+  /* ---------- charts ---------- */
+  .charts{display:grid;grid-template-columns:1.15fr 1.15fr .9fr;gap:14px;margin:26px 0 6px}
+  .card{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);
+    backdrop-filter:blur(10px);padding:18px 18px 16px;overflow:hidden;position:relative}
+  .card::before{content:"";position:absolute;inset:0 0 auto;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(196,181,253,.45),transparent)}
+  .card h3{margin:0 0 3px;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+  .card .cap{font-size:11px;color:var(--dim2);margin-bottom:14px}
+  .bars{display:flex;flex-direction:column;gap:9px}
+  .bar{display:grid;grid-template-columns:1fr;gap:4px}
+  .bar .top{display:flex;justify-content:space-between;gap:10px;font-size:12px}
+  .bar .nm{color:#cfd9ee;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar .vl{font-family:var(--mono);font-size:11.5px;color:var(--dim);flex:none}
+  .bar .track{height:6px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+  .bar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#8b5cff,#22d3ee);
+    transform-origin:left;animation:grow .85s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .donut-wrap{display:flex;align-items:center;gap:16px}
+  .donut{width:118px;height:118px;border-radius:50%;flex:none;position:relative;
+    background:conic-gradient(#8b5cff 0 50%,#22d3ee 50% 60%,#f472b6 60% 70%,#34d399 70% 80%,#fbbf24 80% 90%,#64748b 90% 100%)}
+  .donut::after{content:"Qwen\n10/20";white-space:pre;position:absolute;inset:20px;border-radius:50%;
+    background:#0b1120;display:grid;place-items:center;text-align:center;font-size:11px;font-weight:700;
+    color:#c7d2e8;line-height:1.3}
+  .legend{display:flex;flex-direction:column;gap:7px;font-size:11.6px;color:var(--dim)}
+  .legend i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:7px}
+
+  /* ---------- feed ---------- */
+  .bucket{margin-top:38px}
+  .bucket-head{display:flex;align-items:baseline;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .bucket-head h2{margin:0;font-size:19px;letter-spacing:-.015em;font-weight:750}
+  .bucket-head .range{font-size:11.5px;color:var(--dim2);letter-spacing:.04em}
+  .bucket-head .cnt{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--dim2)}
+  .item{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:16px 0 15px;
+    border-bottom:1px solid rgba(120,145,190,.09);transition:.15s}
+  .item:hover{background:linear-gradient(90deg,rgba(139,92,255,.06),transparent 70%)}
+  .when{font-family:var(--mono);font-size:11.5px;color:var(--dim);padding-top:3px}
+  .when .d{display:block;font-size:10px;color:var(--dim2);margin-top:2px}
+  .body h4{margin:0;font-size:15.4px;font-weight:640;letter-spacing:-.012em;line-height:1.4}
+  .body h4 a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:.14s}
+  .body h4 a:hover{color:#c9b8ff;border-bottom-color:rgba(201,184,255,.4)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+  .tag{font-size:10.4px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;
+    padding:3px 8px;border-radius:6px;border:1px solid}
+  .t-News{color:#7dd3fc;border-color:rgba(125,211,252,.3);background:rgba(125,211,252,.08)}
+  .t-Repos{color:#a78bfa;border-color:rgba(167,139,250,.3);background:rgba(167,139,250,.08)}
+  .t-Models{color:#f0abfc;border-color:rgba(240,171,252,.3);background:rgba(240,171,252,.08)}
+  .t-Papers{color:#6ee7b7;border-color:rgba(110,231,183,.3);background:rgba(110,231,183,.08)}
+  .t-X{color:#e2e8f0;border-color:rgba(226,232,240,.28);background:rgba(226,232,240,.07)}
+  .t-Discussion{color:#fdba74;border-color:rgba(253,186,116,.3);background:rgba(253,186,116,.08)}
+  .src{font-size:11.5px;color:var(--dim2)}
+  .mtr{font-family:var(--mono);font-size:11.4px;color:var(--dim);margin-left:auto}
+  .why{margin:9px 0 0;font-size:13.1px;color:#9fb0cd;max-width:820px}
+  details.abs{margin-top:10px;border-left:2px solid rgba(110,231,183,.35);padding-left:14px}
+  details.abs summary{cursor:pointer;font-size:11.6px;letter-spacing:.1em;text-transform:uppercase;
+    color:#6ee7b7;list-style:none;font-weight:700}
+  details.abs summary::-webkit-details-marker{display:none}
+  details.abs summary::before{content:"▸ ";display:inline-block;transition:.18s}
+  details.abs[open] summary::before{transform:rotate(90deg)}
+  details.abs p{margin:10px 0 0;font-size:13.1px;color:#a9b8d4;line-height:1.68}
+  details.abs .au{margin-top:8px;font-size:11.6px;color:var(--dim2);font-style:italic}
+  .empty{padding:60px 0;text-align:center;color:var(--dim2);font-size:14px}
+
+  /* ---------- datasource ---------- */
+  .ds{margin-top:58px;border:1px solid var(--line);border-radius:var(--r);
+    background:linear-gradient(180deg,rgba(139,92,255,.07),rgba(255,255,255,.015));padding:26px}
+  .ds h2{margin:0;font-size:20px;letter-spacing:-.02em}
+  .ds p.lead{margin:8px 0 20px;color:var(--dim);font-size:13.6px;max-width:760px}
+  .dsgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .dsbox{border:1px solid var(--line);border-radius:12px;background:#080d17;overflow:hidden}
+  .dsbox .hd{display:flex;align-items:center;gap:9px;padding:9px 12px;border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.02)}
+  .dsbox .hd .fn{font-family:var(--mono);font-size:11.5px;color:#c3cfe6}
+  .dsbox .hd .rw{font-size:10.5px;color:var(--dim2);margin-left:auto;font-family:var(--mono)}
+  .btn{appearance:none;cursor:pointer;font:inherit;font-size:11px;font-weight:650;color:#cfd8ec;
+    background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:7px;padding:4px 10px;transition:.15s}
+  .btn:hover{background:rgba(139,92,255,.22);border-color:rgba(139,92,255,.5);color:#fff}
+  .dsbox pre{margin:0;padding:12px;max-height:190px;overflow:auto;font-family:var(--mono);
+    font-size:11px;line-height:1.6;color:#8fa2c0;white-space:pre}
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+    font-size:11.8px;color:var(--dim2);display:flex;flex-wrap:wrap;gap:8px 22px}
+  @media(max-width:900px){
+    .charts{grid-template-columns:1fr}
+    .dsgrid{grid-template-columns:1fr}
+    .item{grid-template-columns:1fr;gap:6px}
+    .when{display:flex;gap:8px;align-items:baseline}
+    .when .d{display:inline;margin:0}
+    .mtr{margin-left:0}
+    .search input,.search input:focus{width:100%}
+    .search{flex:1 1 100%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="eyebrow"><span class="dot"></span>Live signal · refreshed 08 Dec 2026, 11:36 UTC</span>
+  <h1>AI Signal<br><span class="grad">8 December 2026</span></h1>
+  <p class="sub">Everything worth reading from the last 24 hours across <b>Hacker News</b>, <b>GitHub</b>,
+    <b>Hugging Face</b>, <b>arXiv</b> and <b>X</b> — every item timestamped in UTC, newest first,
+    in time buckets. Papers keep their full abstracts.</p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<div class="notice">
+  <b>Coverage this run.</b> Hacker News, GitHub, Hugging Face and arXiv read live at 11:36 UTC.
+  X was last read at 08:30 UTC, so X rows here are from that read. Reddit is not connected (needs a sign-in).
+</div>
+
+<div class="controls">
+  <div class="controls-inner">
+    <div class="tabs" id="tabs"></div>
+    <div class="search">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="Search items, abstracts…" autocomplete="off">
+    </div>
+  </div>
+</div>
+
+<section class="charts">
+  <div class="card">
+    <h3>Repo momentum</h3>
+    <div class="cap">Stars gained this week · GitHub trending</div>
+    <div class="bars" id="chartRepos"></div>
+  </div>
+  <div class="card">
+    <h3>Discussion heat</h3>
+    <div class="cap">Hacker News points · newest 24h</div>
+    <div class="bars" id="chartHN"></div>
+  </div>
+  <div class="card">
+    <h3>Model families</h3>
+    <div class="cap">Share of Hugging Face top 20</div>
+    <div class="donut-wrap">
+      <div class="donut"></div>
+      <div class="legend">
+        <span><i style="background:#8b5cff"></i>Qwen family — 10</span>
+        <span><i style="background:#22d3ee"></i>Google (Gemma) — 2</span>
+        <span><i style="background:#f472b6"></i>Amazon Ergo — 1</span>
+        <span><i style="background:#34d399"></i>Baidu / BFL — 2</span>
+        <span><i style="background:#fbbf24"></i>IBM / OpenBMB / TML — 3</span>
+        <span><i style="background:#64748b"></i>Kandinsky / LTX — 2</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="feed"></div>
+
+<section class="ds">
+  <h2>Datasource</h2>
+  <p class="lead">The whole table behind this page, ready for Sheets, Excel or pandas. Two files: one row per item,
+    and one per paper with the full abstract text. Copy them, or download them as CSV.</p>
+  <div class="dsgrid">
+    <div class="dsbox">
+      <div class="hd">
+        <span class="fn">items.csv</span>
+        <span class="rw" id="rw1"></span>
+        <button class="btn" data-copy="csv1">Copy</button>
+        <button class="btn" data-dl="csv1" data-name="items.csv">Download</button>
+      </div>
+      <pre id="csv1"></pre>
+    </div>
+    <div class="dsbox">
+      <div class="hd">
+        <span class="fn">papers.csv</span>
+        <span class="rw" id="rw2"></span>
+        <button class="btn" data-copy="csv2">Copy</button>
+        <button class="btn" data-dl="csv2" data-name="papers.csv">Download</button>
+      </div>
+      <pre id="csv2"></pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>AI Signal · built 8 Dec 2026, 11:36 UTC</span>
+  <span>Sources: Hacker News (Algolia) · GitHub Trending (weekly) · Hugging Face API · arXiv API · X</span>
+  <span>Timestamps are UTC. Buckets: today = 8 Dec from 00:00 · last night = 7 Dec 18:00–23:59 · week = rolling 7 days.</span>
+</footer>
+</div>
+
+<script>
+/* ---------------- data ---------------- */
+var DATA = [
+/* ---- TODAY (8 Dec, UTC) ---- */
+{b:"t",ts:"2026-12-08T08:30:00Z",cat:"X",src:"X",title:"gemini-nano-banana-2.1 and gemini-nano-banana-3 rows appear in Gemini's API quota directory",metric:"seen 08:30 UTC · unannounced",url:"https://x.com/search?q=gemini%20nano%20banana&f=live",why:"Quota-directory rows plus a banana GIF from Logan Kilpatrick. Leak-shaped, not an announcement — two unreleased image models appear to be staged."},
+{b:"t",ts:"2026-12-08T06:40:00Z",cat:"X",src:"X",title:"Wells Fargo note from meeting OpenAI CFO Sarah Friar at TMT Summit 2026",metric:"seen 08:30 UTC",url:"https://x.com/search?q=Sarah%20Friar%20TMT%20Summit&f=live",why:"A sell-side read on OpenAI's numbers circulated overnight; by 08:05 the timeline was fact-checking a viral misreading of it."},
+{b:"t",ts:"2026-12-08T00:30:19Z",cat:"Discussion",src:"Hacker News",title:"Building a theorem prover in pure TypeScript types — and proving Riemann with it",metric:"63 pts · 23 comments",url:"https://github.com/FrickHazard/typescript-riemann-hypothesis",why:"~1.5 GB of .ts (16 GB inflated) where `tsc -b` is the kernel. Same-day sibling to the Alpöge claim below: formal maths as an engineering stunt."},
+
+/* ---- LAST NIGHT (7 Dec 18:00–23:59 UTC) ---- */
+{b:"n",ts:"2026-12-07T23:56:19Z",cat:"Discussion",src:"Hacker News",title:"Beyond the Theorem Economy — David Bessis",metric:"81 pts · 21 comments",url:"https://davidbessis.substack.com/p/beyond-the-theorem-economy",why:"Mathematician's account of what AI does to proof work, written without hype in either direction. Follow-up to his widely shared 'The fall of the theorem economy'."},
+{b:"n",ts:"2026-12-07T23:34:06Z",cat:"Discussion",src:"Hacker News",title:"Alpöge claims proofs for ABC, Vojta and other major number-theory conjectures",metric:"173 pts · 75 comments",url:"https://twitter.com/__alpoge__/status/2130080183470411888",why:"Levent Alpöge posted claims covering several long-open conjectures. Still no formal verification, which is exactly why the TypeScript-prover thread above matters."},
+{b:"n",ts:"2026-12-07T21:20:41Z",cat:"Discussion",src:"Hacker News",title:"21-year-old Linux kernel flaw enables firewall bypass via crafted IPv6 packets",metric:"224 pts · 65 comments",url:"https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/",why:"Two decades of exposure in a core network path; relevant to anyone running agent infrastructure on default kernel configs."},
+{b:"n",ts:"2026-12-07T21:06:26Z",cat:"Discussion",src:"Hacker News",title:"Unprivileged users can hijack TCP ports on Linux kernels since 4.11",metric:"530 pts · 121 comments",url:"https://www.openwall.com/lists/oss-security/2026/12/07/3",why:"The day's biggest tech story by points. Unprivileged local users can take over listening ports — write-up plus the oss-security disclosure."},
+{b:"n",ts:"2026-12-07T19:49:54Z",cat:"News",src:"Hacker News",title:"Cohere Transcribe 2 — open-weight speech recognition",metric:"325 pts · 100 comments",url:"https://cohere.com/blog/transcribe-2",why:"The day's top AI release: open weights, not API-only. The only launch here you can actually download and run."},
+{b:"n",ts:"2026-12-07T19:30:37Z",cat:"News",src:"Hacker News",title:"Disruption with GitHub Actions",metric:"106 pts · 72 comments",url:"https://www.githubstatus.com/incidents/53t083fsgv4t",why:"Actions incident page hit the front page — worth knowing if your pipelines or this dashboard's refresh run on Actions."},
+{b:"n",ts:"2026-12-07T19:11:24Z",cat:"Discussion",src:"Hacker News",title:"Show HN: I found a dead Microsoft URL on a $3 shirt and registered it",metric:"268 pts · 63 comments",url:"https://defyallchallenges.com/",why:"Best 'Show HN' of the night — squatting an abandoned supply-chain URL printed on physical goods."},
+{b:"n",ts:"2026-12-07T18:50:29Z",cat:"Discussion",src:"Hacker News",title:"Show HN: A map of where your savings would last a lifetime",metric:"92 pts · 69 comments",url:"https://wheretoretire.app",why:"Small, well-received consumer tool; the comments are more interesting than the app."},
+{b:"n",ts:"2026-12-07T18:47:02Z",cat:"News",src:"Hacker News",title:"NYC schools shut off AI features in Google Search: 'We are taking a stand'",metric:"116 pts · 74 comments",url:"https://www.thecityreporter.nyc/2026/12/07/google-classroom-public-schools-mamdani-kamar-samuels-technology/",why:"A concrete public-sector rollback — the first district-level AI-feature switch-off of the school year."},
+{b:"n",ts:"2026-12-07T18:46:09Z",cat:"Discussion",src:"Hacker News",title:"Thank You HN: six years of mathematics",metric:"847 pts · 90 comments",url:"https://susam.net/msc-maths.html",why:"Highest-scoring story of the last 24h, and nothing to do with AI — a comment thread that turned into a master's degree. Worth reading for the tone of the place."},
+
+/* ---- PAPERS (arXiv, 7 Dec 18:52–18:59 UTC) ---- */
+{b:"n",ts:"2026-12-07T18:59:56Z",cat:"Papers",src:"arXiv · 2612.11716",title:"EVATalk: Accurate and Diverse Speech-driven 3D Facial Animation Synthesis with Empirical Variational Autoencoders",metric:"cs.CV / cs.AI",url:"http://arxiv.org/abs/2612.11716",why:"20% lower lip error than DiffPoseTalk, and a streaming variant 12× faster than ARTalk for 5% worse lip accuracy.",au:"Ananta R. Bhattarai, Helge Rhodin, Vladislav Golyanik, Kaede Shiohara",abs:"Speech-driven 3D facial animation is a one-to-many problem. Speech largely determines the lip motion, whereas upper-face expressions and head pose vary freely. Deterministic methods cannot model this one-to-many mapping. Generative methods can, but they trade lip accuracy against sample diversity, and latency against animation quality. We propose EVATalk, which builds on the Empirical Variational Autoencoder (EVA) and samples continuous motion latents autoregressively from a learned, audio-conditioned prior. We find that a subset of our latents is largely specific to head, upper-face, or lip motion. Sampling these groups at their own temperatures, which we call latent-informed sampling, increases diversity without compromising lip accuracy. Experiments show that EVATalk reduces lip vertex error by 20% over DiffPoseTalk at similar diversity, and by 4% over ARTalk while generating 1.8× the expression diversity and 2.7× the head-pose diversity. Our streaming variant, EVATalk-RT, reduces latency 12× relative to ARTalk at the cost of 5% higher lip vertex error."},
+{b:"n",ts:"2026-12-07T18:59:56Z",cat:"Papers",src:"arXiv · 2612.11717",title:"PointSplatV2: Query-Based Feed-Forward 4D Gaussian Reconstruction",metric:"cs.CV",url:"http://arxiv.org/abs/2612.11717",why:"Feed-forward 4D Gaussians without per-scene optimisation — stable from free viewpoints at low latency.",au:"Yujie Guo, Lingteng Qiu, Yihui Yang, Yudong Jin, Rui Peng, Zilong Dong, Xiaowei Zhou",abs:"On-the-fly dynamic reconstruction is crucial for real-time spatial computing and immersive applications, requiring 4D representations that render stably from free viewpoints. Existing feed-forward methods rapidly reconstruct scenes by predicting Gaussian representations aligned with individual input observations, such as views or timesteps. This observation-wise discrete prediction prevents them from directly consolidating multi-view and temporal observations into a shared continuous, compact 4D representation, resulting in temporal flickering and redundant Gaussian primitives. Conversely, optimization-based methods achieve spatiotemporal consistency and compactness, but their costly per-scene optimization limits low-latency applications. To bridge this gap, we introduce PointSplatV2, a query-based feed-forward framework for reconstructing 4D Gaussians. Given multi-view temporal observations, PointSplatV2 first uses a multi-view image encoder to construct a latent field from the input frames. It then builds key-spatiotemporal queries that sparsely yet completely cover the spatial projection of the 4D scene at a key timestep. Each query then aggregates features from this latent field via cross-attention and directly decodes a 4D Gaussian representation. This simple yet effective formulation gathers temporal observations onto shared queries to avoid dense per-frame discrete prediction, and lets the continuous representation render stably across time. To extend this formulation to longer sequences, we introduce the Boundary-Aware Sequential Training (BAST) strategy, which enforces temporal coherence at sequence interfaces. Experiments show that PointSplatV2 outperforms the evaluated feed-forward 4D baseline in quality and compactness at low latency."},
+{b:"n",ts:"2026-12-07T18:59:22Z",cat:"Papers",src:"arXiv · 2612.11711",title:"Action Decision Models for Computer Use",metric:"cs.AI",url:"http://arxiv.org/abs/2612.11711",why:"A 4M-parameter head matches a 4B decoder's web-agent success at ~40% fewer FLOPs; Qwen3.5-9B SFT with ADM hits 60.1% on OSWorld-Verified.",au:"Zixian Ma, Piotr Teterwak, David An, Jiayuan Yan, Qijia He, Xunmei Liu, Arijit Ray, Shaoxuan Li, Linxin Song, Bryan A. Plummer, Kate Saenko, Zihan Wang, Jason Ren, Ranjay Krishna",abs:"Choosing a plausible action does not guarantee progress toward a computer-use task. We introduce Action Decision Models (ADMs), which learn action preferences reusable for both test-time scaling and actor improvement. A teacher uses privileged lookahead to compare short continuations of competing actions; a student learns these preferences from the current observation and interaction history alone. Across three web benchmarks, ADM-based decisions improve mean task success by over 5% with local browsers and 7.2% under stealth browsers, including about 10% on WebVoyager. Qwen3.5-9B SFT with ADM reaches 60.1% success on OSWorld-Verified. A compact 4M-parameter head matches the 4B decoder's web success with about 40% fewer system FLOPs. Reusing the preferences for actor learning improves success by 5.7% through offline preference training and by up to 8% over outcome-only baselines in online RL on Online-Mind2Web."},
+{b:"n",ts:"2026-12-07T18:59:22Z",cat:"Papers",src:"arXiv · 2612.11710",title:"How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies",metric:"NeurIPS 2026 · E&D Track",url:"http://arxiv.org/abs/2612.11710",why:"Hybrid breadth/depth policies beat GPT-Image-2.6 on prompt adherence at lower cost per image — practical guidance for anyone paying for image inference.",au:"Shantanu Jaiswal, Mihir Prabhudesai, Nikash Bhardwaj, Zheyang Qin, Amir Zadeh, Chuan Li, Katerina Fragkiadaki, Deepak Pathak",abs:"Test-time scaling is increasingly used to improve visual generation, yet it remains unclear how best to select and combine scaling strategies given their tradeoffs in accuracy, latency, throughput, compute cost, and visual quality. We study this question by systematically evaluating test-time strategies including sampler-depth scaling, breadth-oriented parallel sampling, step-by-step construction, iterative refinement, and hybrid breadth-depth policies for compositional text-to-image generation. Our results show that the preferred strategy depends on prompt complexity and cost assumptions: parallel sampling remains competitive for simpler prompts and high-throughput settings, while iterative refinement becomes increasingly useful as prompts require more object, spatial, numeric, and relational bindings. Surprisingly, step-by-step generation does not consistently inherit the benefits of step-by-step reasoning in language models, since early visual decisions about field of view, layout, scale, and resolution can constrain later edits. Across fixed budgets, our proposed hybrid policies often provide the strongest accuracy-cost tradeoff through combinations of exploration, construction, and refinement. With only an 8-step Qwen-Image-2.1-Turbo and Inkling 2 Mini, our best hybrid policy beats GPT-Image-2.6 (flare) in prompt adherence on GenEval2 and T2I-CoReBench, and matches Nano Banana 2 and Pro on the latter, at lower cost per prompt. Finally, we show that refinement-based scaling is bottlenecked by verifier and editor reliability, and that adaptive routing can recover much of the benefit of fixed hybrid policies at lower average cost in a proof-of-concept study on Qwen-Image. Together, our findings provide practical guidance for scaling test-time compute in visual generative models."},
+{b:"n",ts:"2026-12-07T18:58:19Z",cat:"Papers",src:"arXiv · 2612.11704",title:"Data-Aware Inductive Miner (Extended Version)",metric:"cs.AI · process mining",url:"http://arxiv.org/abs/2612.11704",why:"Lets the data decide the process structure, not just fit guards afterwards; 20% less decision ambiguity on real logs.",au:"Margarida Ferreira, Inês Lynce, Ruben Martins, Alessandro Gianola",abs:"Modeling and analyzing data-dependent dynamic systems is a fundamental problem in AI, with applications spanning planning, verification, business process management, and process mining. A central task in this setting is process discovery, which aims at automatically synthesizing symbolic process models from execution traces. Algorithms used in practice reconstruct control flow accurately but either ignore the data or fit data conditions to a control-flow structure fixed beforehand, so the data never influences which structure is discovered. We extend the Inductive Miner to discover Data Petri Nets (DPNs) from event logs that record data. We introduce data-aware process trees, which add two kinds of guards to process trees: execution guards, describing how each activity computes the values it writes from the values it reads, and control-flow guards, stating when each branch of a choice or loop is taken. The Data-Aware Inductive Miner (DAIM) requires every branch of a choice or loop cut to have a synthesized guard over the recorded data that clears an accuracy threshold, so the data can reject a decomposition that the activity ordering supports. A portfolio of SMT-based syntax-guided synthesis and decision-tree learning synthesizes the guards from examples, and DAIM records each guard's accuracy on the log. On three real-world logs, the best DAIM configuration per log matches or exceeds the fitness of expert-built DPNs, and its guards reduce decision ambiguity by 20% on average. On a log of road traffic fines, DAIM rejects a choice that would let cases bypass the penalty decision, so its guard on adding a penalty applies to every case, whereas fitting guards after discovery keeps the choice and lets cases bypass the guard."},
+{b:"n",ts:"2026-12-07T18:54:29Z",cat:"Papers",src:"arXiv · 2612.11691",title:"Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own",metric:"cs.LG · post-training",url:"http://arxiv.org/abs/2612.11691",why:"Distillation copies mistakes the student never made; selection can't. Auditing labels the student partly agrees with removes 79% of extra wrong labels.",au:"Liang Yue, Lekai Chen, Alvaro Velasquez, Eric A. Vance, Ashutosh Trivedi",abs:"When one model learns from another, what crosses between them? Correct answers cannot say, because an imported answer looks like one the student already knew. A teacher's mistakes can: each is a tracer with a known owner. We follow teachers' natural mistakes through three routes of post-training (distilling the teacher's reasoning, fine-tuning on the student's own samples that reach the teacher's answers, and reinforcement learning rewarded by those answers) and test each mistake on new versions of its training problem, against a randomized twin whose label is correct. One quantity organizes the results: the probability p with which the student already gives a label. We prove that imitation pulls a label with weight 1−p, hardest where the student never gives it, while every learner that selects among the student's own samples pulls with a weight that vanishes at p=0. Distillation therefore imports mistakes the student never made. Selection cannot import. It entrenches the mistakes a student shares with its teacher, by blocking the correction the rest of the data would deliver, while accuracy holds or rises. Auditing the labels a student partly agrees with removes 79% of the extra wrong labels it keeps on training problems, against 21% for auditing where it disagrees, and cuts +5.0 points more on new problems under RL. Across GSM8K, MATH and code, distillation imports without a sample, while selection acts only on what the student samples."},
+{b:"n",ts:"2026-12-07T18:54:03Z",cat:"Papers",src:"arXiv · 2612.11688",title:"Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL",metric:"cs.CL · evaluation",url:"http://arxiv.org/abs/2612.11688",why:"Public text-to-SQL scores overstate accuracy by 10 points for Sonnet 5.5 once table names are opaque. Proposes GEX, which stays within ~1 point of the honest copy.",au:"Arjun Rao, Nishant Gopinath",abs:"Retrievers, table budgets and generators for text-to-SQL are compared on public benchmarks by execution match (EX): does the query return the reference rows? We show that public-benchmark EX can overestimate performance when the model cannot rely on familiar table names and key values, mainly when retrieval is incomplete. On a copy of BIRD with opaque database and table names and remapped identifier keys, the model writes new queries from the same retrieved tables. Public EX overstates the copy's execution match by 10.0 points for Claude Sonnet 5.5 and 2.9 for GPT-5.4 (all conditions), and by 40.0 and 14.0 points on incomplete top-5 retrievals. Much of the excess comes from queries that read unshown tables or use original identifier values. We propose GEX (grounded execution match), computed from saved SQL, which keeps a match if the query reads only shown or evidence-named tables, still matches when identifier keys are scrambled, and passes a literal check on natural keys. For both models, GEX on BIRD is within about 1 point of the copy and agrees with it case by case at kappa 0.90 and 0.85 (EX 0.71 and 0.78), partly by construction. Across three retrieval changes per model, GEX estimates effects on the copy with a mean absolute error of 1.2 points versus 4.9 for EX; it is closer in five of six, and overstates the reranker's cost for Sonnet (7.9 points; 4.7 on the copy). On an audit sample drawn before GEX was refined, a three-family LLM-judge panel finds initial GEX credit deserved 92.3% of the time, versus 82.2% for EX (+10.1, question bootstrap [5.8, 16.1]), partly by construction. For teams' own systems, we propose GDM (grounded data match): GEX's grounding gate over a lenient data match, reporting the ungrounded share as a deployment risk. Later metric versions and their pass criteria were fixed before scoring; GDM failed its first test and passed a second, declared afterwards."},
+{b:"n",ts:"2026-12-07T18:53:35Z",cat:"Papers",src:"arXiv · 2612.11687",title:"MedNav: Navigating Guideline Graphs for Evidence-Grounded Surgical Procedure Coding",metric:"cs.AI · clinical",url:"http://arxiv.org/abs/2612.11687",why:"Graph-constrained agent for CPT coding: +3.9 to 25 F1 over retrieval augmentation, zero billing-rule violations, deploying at Jefferson Health.",au:"Amir Aghdam, Shawn Bonk, Mahdi Alizadeh",abs:"Procedure coding turns each operative note into Current Procedural Terminology (CPT) codes that determine reimbursement and compliance, so every code must follow from documented facts and obey interacting billing rules that change every year. We present MedNav, which grounds large language model (LLM) reasoning in an executable knowledge graph compiled from coding guidelines. The LLM acts as an agent that can only navigate the graph through tools, quoting the note for each fact it records; a deterministic executor selects the codes, enforces every encoded rule, and asks the surgeon a targeted question wherever a deciding fact remains unresolved. A clinical workspace shows coders the navigation path as a reviewable reasoning trace and lets surgeons answer questions with one tap; the graph works with any compatible LLM without fine-tuning. On 1,965 real operative notes from Jefferson Health neurosurgery, with four open-weight models served on-premise, MedNav improves micro-F1 over retrieval augmentation by 3.9 to 25.0 points, reaching 74.6, with no NCCI, add-on, or unit-limit violations, and once an oracle answers its questions from the billed codes, its output includes every billed code for up to 71% of notes. MedNav is open source and planned for deployment at Jefferson Health."},
+
+/* ---- 7-DAY MOMENTUM ---- */
+{b:"w",ts:"2026-12-08T11:36:00Z",cat:"Repos",src:"GitHub trending",title:"stablyai/orca — run a fleet of coding bots on your own subscription",metric:"+15,894 stars this week · 164,847 total",url:"https://github.com/stablyai/orca",why:"The week's runaway. Desktop, mobile and remote runtime for Claude Code, Codex, Grok and friends on one subscription — the 'agent orchestrator' category consolidating."},
+{b:"w",ts:"2026-12-08T11:36:00Z",cat:"Repos",src:"GitHub trending",title:"elementalsouls/Claude-BugHunter — agentic red-team skill bundle",metric:"+6,959 stars this week · 36,512 total",url:"https://github.com/elementalsouls/Claude-BugHunter",why:"85 skills, 16 slash commands, 681 disclosed-report patterns across 24 vulnerability classes. New to the weekly board in the last three hours."},
+{b:"w",ts:"2026-12-08T11:36:00Z",cat:"Repos",src:"GitHub trending",title:"obra/superpowers — agentic skills framework and dev methodology",metric:"+5,405 stars this week · 334,663 total",url:"https://github.com/obra/superpowers",why:"Still the largest repo on the board and still growing 5k a week — the reference implementation most skill bundles copy."},
+{b:"w",ts:"2026-12-08T11:36:00Z",cat:"Repos",src:"GitHub trending",title:"thesysdev/openui — the open standard for generative UI",metric:"+4,419 stars this week · 21,042 total",url:"https://github.com/thesysdev/openui",why:"Agents emitting UI instead of text. TypeScript, and the only non-agent-orchestration project in the top five this week."},
+{b:"w",ts:"2026-12-08T11:36:00Z",cat:"Repos",src:"GitHub trending",title:"cathrynlavery/diagram-design — editorial diagram design for coding agents",metric:"+4,403 stars this week · 80,567 total",url:"https://github.com/cathrynlavery/diagram-design",why:"54 diagram types, self-contained HTML + SVG, explicitly anti-Mermaid. Useful if you generate architecture docs with an agent."},
+{b:"w",ts:"2026-12-08T11:36:00Z",cat:"Repos",src:"GitHub trending",title:"mvanhorn/last30days-skill — agentic social search across 15+ sources",metric:"+3,959 stars this week · 82,121 total",url:"https://github.com/mvanhorn/last30days-skill",why:"An agent skill that researches a topic across Reddit, X, YouTube, TikTok, HN and Polymarket. Exactly this dashboard's job, packaged as a skill."},
+{b:"w",ts:"2026-12-08T11:36:00Z",cat:"Repos",src:"GitHub trending",title:"zhouxiaoka/autoclip — local-first AI clipping (open OpusClip)",metric:"+3,834 stars this week · 23,171 total",url:"https://github.com/zhouxiaoka/autoclip",why:"Podcast/interview → shorts with captions, covers and copy, locally, no subscription. The strongest consumer-facing repo on the board."},
+{b:"w",ts:"2026-12-08T11:36:00Z",cat:"Repos",src:"GitHub trending",title:"kunkundi/crossdesk — lightweight cross-platform remote desktop",metric:"+2,738 stars this week · 12,590 total",url:"https://github.com/kunkundi/crossdesk",why:"C++ remote desktop with a web client. Not AI, but the board has been full of infrastructure for running agents on other machines, and this is that layer."},
+{b:"w",ts:"2026-12-08T11:36:00Z",cat:"Repos",src:"GitHub trending",title:"google-labs-code/stitch-skills — Agent Skills for the Stitch MCP server",metric:"+2,534 stars this week · 17,263 total",url:"https://github.com/google-labs-code/stitch-skills",why:"Google Labs shipping to the open Agent Skills standard — a signal that the skill format is now the portability layer."},
+{b:"w",ts:"2026-12-08T11:36:00Z",cat:"Repos",src:"GitHub trending",title:"p-e-w/heretic — training-free model modification",metric:"+2,245 stars this week · 46,331 total",url:"https://github.com/p-e-w/heretic",why:"Removes censorship, suppresses slop, reduces sycophancy without retraining. The most-starred 'steering, not fine-tuning' tool."},
+{b:"w",ts:"2026-12-08T11:36:00Z",cat:"Repos",src:"GitHub trending",title:"zhouxiaoka? no — cursor/plugins — Cursor plugin specification and official plugins",metric:"+1,750 stars this week · 22,416 total",url:"https://github.com/cursor/plugins",why:"Cursor opening a plugin spec follows the same pattern: the editor becomes a platform for agent skills."},
+{b:"w",ts:"2026-12-08T11:36:00Z",cat:"Repos",src:"GitHub trending",title:"jesdga95/basalt — local inference engine optimised for NVIDIA Blackwell",metric:"+1,296 stars this week · 4,283 total",url:"https://github.com/jesdga95/basalt",why:"Small repo, specific bet: Blackwell-only kernels. Watch it if you are speccing inference hardware."},
+{b:"w",ts:"2026-12-08T11:36:00Z",cat:"Repos",src:"GitHub trending",title:"anthropics/formal-math — the #1 repo on the weekly board",metric:"+1,039 stars this week · 2,260 total",url:"https://github.com/anthropics/formal-math",why:"Anthropic's Lean formal-mathematics repo is top of the board — and it is the reason today's Alpöge and TypeScript-prover threads are being read as one story."},
+{b:"w",ts:"2026-12-07T17:37:37Z",cat:"Discussion",src:"Hacker News",title:"Jensen Huang says the quiet part out loud: in Silicon Valley, laws are optional",metric:"front page · 7 Dec",url:"https://www.techpolicy.press/jensen-huang-says-quiet-part-out-loud-in-silicon-valley-laws-are-optional/",why:"Policy piece that stayed on the front page into the night. The most-cited argument on both sides of the AI-regulation debate this week."},
+
+{b:"w",ts:"2026-12-03T02:45:46Z",cat:"Models",src:"Hugging Face",title:"Qwen/Qwen4-35B-A3B — top of the trending chart, five days after release",metric:"5,740 likes · trending 5,043 · 102,783 downloads",url:"https://huggingface.co/Qwen/Qwen4-35B-A3B",why:"Still #1 by a wide margin, and 10 of the top 20 are its derivatives — the clearest measure of how much the ecosystem has consolidated on one base model."},
+{b:"w",ts:"2026-11-23T19:59:25Z",cat:"Models",src:"Hugging Face",title:"Amazon-FMR/Ergo — MoE coding and conversational model at #2",metric:"2,470 likes · trending 1,993 · 22,534 downloads",url:"https://huggingface.co/Amazon-FMR/Ergo",why:"The first non-Qwen model to contest the top of the board this week, and now holding #2. Amazon's open-weight play."},
+{b:"w",ts:"2026-12-03T04:11:31Z",cat:"Models",src:"Hugging Face",title:"unsloth/Qwen4-35B-A3B-GGUF — 11.2M downloads",metric:"2,062 likes · trending 1,848 · 11,246,009 downloads",url:"https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",why:"The download number is the story: 11.2M pulls says local inference, not API access, is where this model actually lives."},
+{b:"w",ts:"2026-11-25T03:40:42Z",cat:"Models",src:"Hugging Face",title:"baidu/Unlimited-SVG — vision-language model at #4",metric:"2,458 likes · trending 1,706 · 25,432 downloads",url:"https://huggingface.co/baidu/Unlimited-SVG",why:"Climbed into the top five since the morning read. Baidu's VLM on a DeepSeek-VL v2 base — the strongest Chinese non-Qwen entry this week."},
+{b:"w",ts:"2026-11-17T00:26:57Z",cat:"Models",src:"Hugging Face",title:"thinkingmachines/Inkling-2-Mini — 350k downloads",metric:"4,013 likes · trending 662",url:"https://huggingface.co/thinkingmachines/Inkling-2-Mini",why:"More downloads than likes, which is the signature of a model already in production rather than one being admired. Also used in the test-time-scaling paper above."},
+{b:"w",ts:"2026-12-04T06:23:33Z",cat:"Models",src:"Hugging Face",title:"AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",metric:"1,033 likes · trending 536 · 1,876,298 downloads",url:"https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",why:"Abliterated build with 1.9M downloads — the uncensored derivative market on Qwen4 is now bigger than most flagship models."},
+{b:"w",ts:"2026-09-27T03:08:55Z",cat:"Models",src:"Hugging Face",title:"google/cellgemma-e4b — Gemma 4 for single-cell transcriptomics",metric:"618 likes · trending 417 · 14,517 downloads",url:"https://huggingface.co/google/cellgemma-e4b",why:"Domain-specific Gemma fine-tune for gene expression and perturbation prediction — the clearest small-model-for-science release of the week."},
+{b:"w",ts:"2026-11-24T16:32:20Z",cat:"Models",src:"Hugging Face",title:"prism-ml/Ternary-Bonsai-2.5-27B-GGUF — 2-bit ternary weights on device",metric:"1,323 likes · trending 389 · 1,163,594 downloads",url:"https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",why:"Ternary quantisation of Qwen3.8-27B with CUDA and Metal kernels. If 2-bit works, the on-device ceiling moves."},
+{b:"w",ts:"2026-12-03T02:46:44Z",cat:"Models",src:"Hugging Face",title:"Qwen/Qwen4-35B-A3B-FP8 — first-party FP8 build",metric:"543 likes · trending 372 · 62,978 downloads",url:"https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",why:"Day-one FP8 from the lab itself, not the community — serving cost down without a third-party conversion."},
+{b:"w",ts:"2026-12-05T18:27:15Z",cat:"Models",src:"Hugging Face",title:"ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF — new quantisation research",metric:"364 likes · trending 330 · 0 downloads",url:"https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",why:"Zero downloads and 330 trending — a paper artifact (two arXiv refs in its tags) rather than a product. Watch it for the method, not the weights."},
+{b:"w",ts:"2026-11-18T12:49:58Z",cat:"Models",src:"Hugging Face",title:"openbmb/MiniCPM5-15B-A2.5B — edge MoE with tool calling",metric:"865 likes · trending 228",url:"https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",why:"15B total, 2.5B active, long context and tool calling — the on-device agent shape that most vendors are still missing."},
+{b:"w",ts:"2026-11-23T14:03:57Z",cat:"Models",src:"Hugging Face",title:"ibm-granite/granite-docling-v2-2b — document parsing and OCR",metric:"655 likes · trending 221 · 12,872 downloads",url:"https://huggingface.co/ibm-granite/granite-docling-v2-2b",why:"Tables, formulas, layout, 10 languages in 2B parameters. The unglamorous model that most RAG pipelines actually need."},
+{b:"w",ts:"2026-12-04T05:44:10Z",cat:"Models",src:"Hugging Face",title:"strata-engine/Qwen4-35B-A3B-Strata — 593k downloads",metric:"277 likes · trending 209 · 593,545 downloads",url:"https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",why:"Another derivative out-downloading its likes — quantisation builds are where usage is, not where applause is."},
+{b:"w",ts:"2026-12-05T00:03:40Z",cat:"Models",src:"Hugging Face",title:"sliderforthewin/Looped-Qwen4-35B-A3B — recurrent depth on a frontier base",metric:"229 likes · trending 201 · 0 downloads",url:"https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",why:"Looped-transformer experiment with vLLM and MLX support. Research-shaped, five days old, worth a look if you follow depth-recurrence."},
+{b:"w",ts:"2026-12-01T10:29:45Z",cat:"Models",src:"Hugging Face",title:"google/medgemma-2-E4B-it — any-to-any medical Gemma 4",metric:"297 likes · trending 189 · 4,575 downloads",url:"https://huggingface.co/google/medgemma-2-E4B-it",why:"Medical any-to-any in 4B — the small-model clinical line Google keeps shipping without a launch post."},
+{b:"w",ts:"2026-11-24T08:51:19Z",cat:"Models",src:"Hugging Face",title:"kandinskylab/Kandinsky-ImageSR-2.0 — image super-resolution",metric:"1,102 likes · trending 185",url:"https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",why:"Diffusers pipeline, MIT licensed. High likes-to-downloads ratio: people like it, few have deployed it yet."},
+{b:"w",ts:"2026-07-23T07:55:24Z",cat:"Models",src:"Hugging Face",title:"Lightricks/LTX-2.5 — 14,450 likes, 3.15M downloads",metric:"14,450 likes · trending 185 · 3,151,674 downloads",url:"https://huggingface.co/Lightricks/LTX-2.5",why:"By far the most-liked model in this top 20; it resurfaces on trending whenever a video workflow ships. The de-facto open video base."},
+{b:"w",ts:"2026-12-04T09:17:50Z",cat:"Models",src:"Hugging Face",title:"black-forest-labs/flung-8b — a new 'language-flow' line",metric:"251 likes · trending 184 · 1,456 downloads",url:"https://huggingface.co/black-forest-labs/flung-8b",why:"New entrant from the image-model lab, tagged language-flow and feature-extraction. Quiet release, unclear purpose — one to watch."},
+{b:"w",ts:"2026-12-04T03:04:45Z",cat:"Models",src:"Hugging Face",title:"OpenUncensored/Qwen4-35B-A3B-Uncensored — full weights, not GGUF",metric:"360 likes · trending 174",url:"https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored",why:"Abliterated full-precision sibling to the GGUF builds — the fine-tune, not the quantisation, of the same idea."},
+{b:"w",ts:"2026-12-04T05:56:38Z",cat:"Models",src:"Hugging Face",title:"orcarouter/Qwen4-35B-A3B-abliterated-GGUF",metric:"690 likes · trending 170 · 228,587 downloads",url:"https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",why:"Note the account: the orca team shipping models as well as the top repo. The infrastructure and the weights are converging on the same group."}
+];
+
+/* ---------------- helpers ---------------- */
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function hhmm(iso){var d=new Date(iso);return String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0");}
+function dayOf(iso){var d=new Date(iso);return String(d.getUTCDate())+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()];}
+function fullUTC(iso){return iso.slice(0,10)+" "+iso.slice(11,16)+" UTC";}
+
+var BUCKETS=[
+ {k:"t",h:"Today",s:"8 Dec 2026 · since 00:00 UTC"},
+ {k:"n",h:"Last night",s:"7 Dec 2026 · 18:00–23:59 UTC"},
+ {k:"w",h:"7-day momentum",s:"rolling week · read 08 Dec 11:36 UTC"}
+];
+var CATS=["All","News","Repos","Models","Papers","X","Discussion"];
+var state={cat:"All",q:""};
+
+/* ---------------- header stats ---------------- */
+(function(){
+  var papers=DATA.filter(function(x){return x.cat==="Papers"}).length;
+  var srcs={};DATA.forEach(function(x){srcs[x.src.split(" · ")[0].split(" (")[0]]=1;});
+  var chips=[[DATA.length,"items"],[papers,"papers, full abstracts"],[Object.keys(srcs).length,"sources"],[BUCKETS.length,"time buckets"]];
+  document.getElementById("stats").innerHTML=chips.map(function(c){
+    return '<div class="chip"><span class="n">'+c[0]+'</span><span class="l">'+esc(c[1])+'</span></div>';
+  }).join("");
+})();
+
+/* ---------------- tabs ---------------- */
+(function(){
+  var t=document.getElementById("tabs");
+  CATS.forEach(function(c){
+    var n=c==="All"?DATA.length:DATA.filter(function(x){return x.cat===c}).length;
+    var b=document.createElement("button");
+    b.className="tab"+(c==="All"?" on":"");
+    b.innerHTML=esc(c)+' <span class="c">'+n+'</span>';
+    b.onclick=function(){
+      state.cat=c;
+      Array.prototype.forEach.call(t.children,function(x){x.classList.remove("on")});
+      b.classList.add("on");render();
+    };
+    t.appendChild(b);
+  });
+})();
+document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value.toLowerCase().trim();render();});
+
+/* ---------------- charts ---------------- */
+(function(){
+  var repos=DATA.filter(function(x){return x.cat==="Repos"}).map(function(x){
+    var m=x.metric.match(/([\d,]+) stars this week/);
+    return {n:x.title.split(" — ")[0],v:m?+m[1].replace(/,/g,""):0};
+  }).filter(function(x){return x.v>0}).sort(function(a,b){return b.v-a.v}).slice(0,8);
+  var max=repos[0].v;
+  document.getElementById("chartRepos").innerHTML=repos.map(function(r){
+    return '<div class="bar"><div class="top"><span class="nm">'+esc(r.n)+'</span><span class="vl">+'+r.v.toLocaleString()+'</span></div>'+
+           '<div class="track"><div class="fill" style="width:'+(r.v/max*100).toFixed(1)+'%"></div></div></div>';
+  }).join("");
+
+  var hn=DATA.filter(function(x){return x.src==="Hacker News"}).map(function(x){
+    var m=x.metric.match(/^(\d+)\s*pts/);
+    return {n:x.title,v:m?+m[1]:0};
+  }).filter(function(x){return x.v>0}).sort(function(a,b){return b.v-a.v}).slice(0,8);
+  var hmax=hn[0].v;
+  document.getElementById("chartHN").innerHTML=hn.map(function(r){
+    return '<div class="bar"><div class="top"><span class="nm">'+esc(r.n)+'</span><span class="vl">'+r.v+'</span></div>'+
+           '<div class="track"><div class="fill" style="width:'+(r.v/hmax*100).toFixed(1)+'%"></div></div></div>';
+  }).join("");
+})();
+
+/* ---------------- feed ---------------- */
+function matches(x){
+  if(state.cat!=="All"&&x.cat!==state.cat)return false;
+  if(!state.q)return true;
+  var h=(x.title+" "+(x.why||"")+" "+(x.abs||"")+" "+x.src+" "+x.cat).toLowerCase();
+  return h.indexOf(state.q)>-1;
+}
+function itemHTML(x){
+  var h='<div class="item"><div class="when">'+hhmm(x.ts)+'<span class="d">'+dayOf(x.ts)+' UTC</span></div><div class="body">';
+  h+='<h4><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a></h4>';
+  h+='<div class="meta"><span class="tag t-'+esc(x.cat)+'">'+esc(x.cat)+'</span><span class="src">'+esc(x.src)+'</span><span class="mtr">'+esc(x.metric)+'</span></div>';
+  if(x.why)h+='<p class="why">'+esc(x.why)+'</p>';
+  if(x.abs){
+    h+='<details class="abs"><summary>Full abstract</summary><p>'+esc(x.abs)+'</p><div class="au">'+esc(x.au||"")+'</div></details>';
+  }
+  return h+'</div></div>';
+}
+function render(){
+  var out="";
+  BUCKETS.forEach(function(b){
+    var rows=DATA.filter(function(x){return x.b===b.k&&matches(x)})
+                 .sort(function(a,c){return a.ts<c.ts?1:-1});
+    if(!rows.length)return;
+    out+='<section class="bucket"><div class="bucket-head"><h2>'+b.h+'</h2><span class="range">'+b.s+'</span><span class="cnt">'+rows.length+' item'+(rows.length>1?'s':'')+'</span></div>';
+    out+=rows.map(itemHTML).join("");
+    out+='</section>';
+  });
+  document.getElementById("feed").innerHTML=out||'<div class="empty">Nothing matches that filter.</div>';
+}
+
+/* ---------------- csv ---------------- */
+function csvCell(v){
+  var s=String(v==null?"":v).replace(/"/g,'""');
+  return '"'+s+'"';
+}
+function buildCSV(){
+  var items=[["bucket","category","source","timestamp_utc","local_time_utc","title","metric","url","note"]];
+  DATA.forEach(function(x){
+    items.push([BUCKETS.filter(function(b){return b.k===x.b})[0].h,x.cat,x.src,x.ts,x.ts.slice(11,16),x.title,x.metric,x.url,x.why||""]);
+  });
+  var papers=[["arxiv_id","title","authors","submitted_utc","url","abstract"]];
+  DATA.filter(function(x){return x.cat==="Papers"}).forEach(function(x){
+    papers.push([x.src.replace("arXiv · ",""),x.title,x.au||"",x.ts,x.url,x.abs||""]);
+  });
+  return {
+    items:items.map(function(r){return r.map(csvCell).join(",")}).join("\n"),
+    papers:papers.map(function(r){return r.map(csvCell).join(",")}).join("\n")
+  };
+}
+(function(){
+  var c=buildCSV();
+  document.getElementById("csv1").textContent=c.items;
+  document.getElementById("csv2").textContent=c.papers;
+  document.getElementById("rw1").textContent=(c.items.split("\n").length-1)+" rows";
+  document.getElementById("rw2").textContent=(c.papers.split("\n").length-1)+" rows";
+  document.addEventListener("click",function(e){
+    var b=e.target.closest(".btn"); if(!b)return;
+    if(b.dataset.copy){
+      var el=document.getElementById(b.dataset.copy);
+      var t=el.textContent;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(function(){flash(b,"Copied")},function(){flash(b,"Copy failed")});
+      }else{
+        var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();
+        try{document.execCommand("copy");flash(b,"Copied")}catch(err){flash(b,"Copy failed")}
+        document.body.removeChild(ta);
+      }
+    }
+    if(b.dataset.dl){
+      var txt=document.getElementById(b.dataset.dl).textContent;
+      var blob=new Blob([txt],{type:"text/csv;charset=utf-8"});
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(blob);a.download=b.dataset.name;
+      document.body.appendChild(a);a.click();document.body.removeChild(a);
+      setTimeout(function(){URL.revokeObjectURL(a.href)},1500);
+      flash(b,"Saved");
+    }
+  });
+  function flash(b,msg){var old=b.textContent;b.textContent=msg;setTimeout(function(){b.textContent=old},1300);}
+})();
+
+render();
+</script>
+</body>
+</html>
